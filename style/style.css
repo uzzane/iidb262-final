@@ -1,0 +1,268 @@
+:root {
+  --yellow: oklch(0.96 0.198 113.56);
+  --black: oklch(0.14 0 0);
+  --white: oklch(0.997 0 0);
+  --gray: oklch(0.72 0 0);
+  --dark: oklch(0.21 0 0);
+  --line: oklch(0.36 0 0);
+
+  --type-base: 1rem;
+  --ratio: 1.2;
+  --step-2: calc(var(--type-base) * pow(var(--ratio), 2));
+  --step-3: calc(var(--type-base) * pow(var(--ratio), 3));
+  --step-5: calc(var(--type-base) * pow(var(--ratio), 5));
+
+  --cols: 4;
+  --gutter: 1.25rem;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: "Pretendard Variable", sans-serif;
+  font-size: var(--type-base);
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-transform: uppercase;
+}
+
+a:hover {
+  color: var(--yellow);
+}
+
+.wrapper {
+  margin-inline: auto;
+  max-width: 90rem;
+  padding: calc(var(--gutter) * 4) var(--gutter) 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.step-5 {
+  font-size: var(--step-5);
+  line-height: 0.95;
+}
+
+.step-3 {
+  font-size: var(--step-3);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.step-2 {
+  font-size: var(--step-2);
+  line-height: 1.2;
+}
+
+.poster {
+  display: grid;
+  grid-template:
+    "title" auto
+    "main" minmax(0, 1fr)
+    "theme" auto
+    "info" auto / 1fr;
+  gap: var(--gutter);
+  height: 100svh;
+  overflow: clip;
+  padding: var(--gutter);
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.poster-title {
+  grid-area: title;
+  z-index: 1;
+}
+
+.poster-theme {
+  grid-area: theme;
+  z-index: 1;
+}
+
+.poster-info {
+  grid-area: info;
+  z-index: 1;
+}
+
+.butterfly {
+  --duration: 800ms;
+  --tFunction: cubic-bezier(0.16, 1, 0.3, 1);
+
+  grid-area: main;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.butterfly-main {
+  --move: 14rem;
+  --tilt: 24deg;
+}
+
+.butterfly-sub {
+  --duration: 1200ms;
+  --move: 6rem;
+  --tilt: 0deg;
+
+  display: none;
+}
+
+.intro {
+  margin-block: 1rem calc(var(--gutter) * 2);
+  color: var(--gray);
+}
+
+.object {
+  --duration: 1200ms;
+  --tFunction: cubic-bezier(0.16, 1, 0.3, 1);
+
+  grid-column: span 4;
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--dark);
+  transition:
+    background var(--duration) var(--tFunction),
+    color var(--duration) var(--tFunction);
+
+  & img {
+    grid-area: 1 / 1;
+    margin-bottom: 1rem;
+    transition: opacity var(--duration) var(--tFunction);
+  }
+
+  & .color {
+    opacity: 0;
+  }
+
+  &:hover,
+  &:focus {
+    background: var(--white);
+    color: var(--black);
+
+    & .gray {
+      opacity: 0;
+    }
+
+    & .color {
+      opacity: 1;
+    }
+  }
+}
+
+.about {
+  display: grid;
+  gap: var(--gutter);
+  color: var(--yellow);
+}
+
+.about-text {
+  display: grid;
+  gap: 1em;
+  max-width: 32em;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+.footer p {
+  grid-column: span 4;
+  padding-block: 1.25rem 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --type-base: 1.0625rem;
+    --ratio: 1.25;
+    --cols: 8;
+    --gutter: 2rem;
+  }
+
+  .about {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .about-title {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (48rem <= width < 75rem) {
+  .poster {
+    grid-template:
+      "title title" auto
+      "main main" minmax(0, 1fr)
+      "theme info" auto / 1fr 1fr;
+  }
+
+  .poster-title {
+    text-align: center;
+  }
+
+  .poster-info {
+    text-align: right;
+  }
+
+  .butterfly-main {
+    grid-area: 1 / 1 / -1 / -1;
+  }
+}
+
+@media (min-width: 75rem) {
+  :root {
+    --type-base: 1.125rem;
+    --ratio: 1.333;
+    --cols: 12;
+    --gutter: 3rem;
+  }
+
+  .poster {
+    grid-template:
+      "title title sub" auto
+      "theme main main" minmax(0, 1fr)
+      "info main main" auto / 4fr 6fr 2fr;
+  }
+
+  .poster-theme {
+    align-self: end;
+  }
+
+  .butterfly-main {
+    grid-area: 1 / 2 / -1 / -1;
+  }
+
+  .butterfly-sub {
+    display: block;
+    grid-area: sub;
+  }
+}
+
+@media (min-width: 48rem) and (hover: hover) {
+  .butterfly {
+    translate: calc(var(--mx, 0) * var(--move)) calc(var(--my, 0) * var(--move));
+    rotate: calc(var(--mx, 0) * var(--tilt));
+    transition:
+      translate var(--duration) var(--tFunction),
+      rotate var(--duration) var(--tFunction);
+  }
+}
